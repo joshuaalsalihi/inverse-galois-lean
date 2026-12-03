@@ -14,7 +14,7 @@ Nothing here is new mathematics: every result in the library is a known theorem,
 |---|---|
 | `InverseGalois.lean` | The definitions `GaloisRealization`, `IsRealizable` and the open statement `Problem`, adapted from Google DeepMind's [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/InverseGalois.lean) |
 | `Challenge.lean` | The trusted challenge statement `InverseGalois.inverse_galois_problem` (one deliberate `sorry`), for [Comparator](https://github.com/leanprover/comparator) |
-| `Targets.lean` | Eight frontier targets T1–T8 as exact statements, each a deliberate `sorry` |
+| `Targets.lean` | Frontier targets (T1–T8, with sub-targets T1a–b and T2a–e) as exact statements, each a deliberate `sorry` |
 | `InverseGalois/` | The verified library (below) |
 | `scripts/Audit.lean` | Fails unless every declaration of the library uses only `propext`, `Classical.choice`, `Quot.sound` |
 
@@ -44,7 +44,7 @@ lake build                      # InverseGalois, Challenge, Targets
 lake env lean scripts/Audit.lean   # axiom audit
 ```
 
-The only `sorry` warnings are the deliberate ones in `Challenge.lean` (1) and `Targets.lean` (8).
+The only `sorry` warnings are the deliberate ones in `Challenge.lean` (1) and `Targets.lean` (one per target).
 CI runs the same build and audit on every push.
 
 ## Contributing

@@ -23,6 +23,9 @@ Builds against the `InverseGalois` library in the project files (Lean / Mathlib 
 `lake build Targets`.
 -/
 import InverseGalois.HilbertIrreducibility
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
 set_option autoImplicit false
 
