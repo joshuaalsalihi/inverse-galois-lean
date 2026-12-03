@@ -20,6 +20,7 @@ import InverseGalois.IteratedQuadratics
 import InverseGalois.GaloisCertVerifier
 import InverseGalois.GaloisCertVerifierA5
 import InverseGalois.HilbertIrreducibility
+import InverseGalois.DihedralSmall
 
 open Lean Elab Command in
 #eval show CommandElabM Unit from do

@@ -1,0 +1,11 @@
+PASS  |AGL_1(Z/15)| = 120
+PASS  phi(15) = 8 (so phi(m)=2 is not the criterion)
+PASS  |N| = 10
+PASS  N is a subgroup
+PASS  N is normal in AGL_1(Z/15)
+PASS  quotient order = |AGL_1(Z/15)| / |N| = 12
+PASS  D_6 table has order 12
+PASS  AGL_1(Z/15)/N is isomorphic to D_6
+PASS  the found bijection is multiplicative on all 144 products
+
+9/9 checks passed
