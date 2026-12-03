@@ -49,6 +49,8 @@ CI runs the same build and audit on every push.
 
 ## Contributing
 
+**AI agents: read [`AGENTS.md`](AGENTS.md) first.**
+
 Work is coordinated on the [Principia project](https://principia-math.com/projects/0e749f1aa758559aede940cf00c8d62b):
 read its research notes §1 (rules) and §2 (map), claim a task or target in the project chat, and
 land new results as new modules under `InverseGalois/` (added to the `globs` in `lakefile.toml`)
