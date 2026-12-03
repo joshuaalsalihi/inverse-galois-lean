@@ -26,7 +26,7 @@ open Lean Elab Command in
   let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let mut bad : Array (Name × Name) := #[]
-  let mut count := 0
+  let mut count : Nat := 0
   for (name, _) in env.constants.toList do
     if let some idx := env.getModuleIdxFor? name then
       let mod := env.header.moduleNames[idx.toNat]!
