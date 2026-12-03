@@ -31,15 +31,74 @@ namespace InverseGalois.Targets
 open Matrix
 
 /-- **T1. Alternating groups.** Every `Aₙ` is a Galois group over `ℚ`.
-Status: known, open in Lean (Hilbert, via the irreducibility theorem). The library has `A₅`
-(`isRealizable_alternatingGroup_fin_five`). Suggested route: a regular realization over `ℚ(T)`,
-then `isRealizable_of_isRegularRealizable` (already proved). -/
+Status: known, open in Lean (Hilbert, 1892; see Serre, *Topics in Galois Theory*, Ch. 4). The
+library has `A₅` (`isRealizable_alternatingGroup_fin_five`).
+
+Suggested route (Hilbert's), through T1a and T1b:
+1. **T1a.** Realize `Sₙ` regularly over `ℚ(T)`, e.g. by a one-parameter family of trinomials
+   `Xⁿ + a(T) X + b(T)`.
+2. **T1b.** Choose the family so that the discriminant `D(T)` becomes a square after a rational
+   change of parameter: if the curve `s² = D(T)` has genus 0 and a rational point, then
+   `ℚ(T)(√D) = ℚ(S)` is again a rational function field, and the same polynomial over `ℚ(S)` has
+   group `Aₙ`, still regular.
+3. Specialize with `isRealizable_of_isRegularRealizable` (already proved).
+
+What is missing in Lean is a way to compute Galois groups over `ℚ(T)` (for instance from the
+inertia at the branch points); the library's Dedekind theorem (`FrobeniusBridge`) works over `ℚ`
+only. A route directly over `ℚ` (Dedekind cycle types, plus Mathlib's Jordan theorem
+`Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem`) also works once a
+polynomial with square discriminant is in hand, but congruence conditions alone cannot force the
+discriminant to be a square: that is exactly what step 2 provides. -/
 theorem alternating (n : ℕ) : IsRealizable ℚ (alternatingGroup (Fin n)) := by
   sorry
 
+/-- **T1a. `Sₙ` regularly over `ℚ(T)`.** Status: known (Hilbert), open in Lean. Step 1 of the route
+in T1. (`Sₙ` over `ℚ` itself is already proved: `isRealizable_perm_fin`.) -/
+theorem regular_symmetric (n : ℕ) : IsRegularRealizable ℚ (Equiv.Perm (Fin n)) := by
+  sorry
+
+/-- **T1b. `Aₙ` regularly over `ℚ(T)`.** Status: known (Hilbert), open in Lean. Step 2 of the route
+in T1; implies T1 by `isRealizable_of_isRegularRealizable`. -/
+theorem regular_alternating (n : ℕ) : IsRegularRealizable ℚ (alternatingGroup (Fin n)) := by
+  sorry
+
 /-- **T2. Solvable groups.** Every finite solvable group is a Galois group over `ℚ`.
-Status: known, open in Lean (Shafarevich; a long and difficult proof). -/
+Status: known, open in Lean (Shafarevich, 1954; a complete account is in Neukirch–Schmidt–Wingberg,
+*Cohomology of Number Fields*, Ch. IX). The proof is long; T2a–T2e are intermediate targets. -/
 theorem solvable {G : Type} [Group G] [Finite G] [Group.IsSolvable G] : IsRealizable ℚ G := by
+  sorry
+
+/-- **T2a. `p`-groups for odd `p`.** Status: known (Scholz–Reichardt, 1937; see Serre, *Topics in
+Galois Theory*, Ch. 2), open in Lean. The classical proof builds the group up through central
+extensions by `ℤ/p`, solving each embedding problem with suitably chosen primes. -/
+theorem odd_pGroup {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) {G : Type} [Group G] [Finite G]
+    (hG : IsPGroup p G) : IsRealizable ℚ G := by
+  sorry
+
+/-- **T2b. Nilpotent groups of odd order.** Status: known, open in Lean. Follows from T2a: a finite
+nilpotent group is the direct product of its Sylow subgroups, which have pairwise coprime orders,
+and `isRealizable_pi_of_pairwise_coprime` (already proved) realizes such products. -/
+theorem nilpotent_odd {G : Type} [Group G] [Finite G] [Group.IsNilpotent G]
+    (hodd : Odd (Nat.card G)) : IsRealizable ℚ G := by
+  sorry
+
+/-- **T2c. `2`-groups.** Status: known (Shafarevich), open in Lean. This is the hard case of
+Shafarevich's theorem: the method of T2a fails at `p = 2`, and Shafarevich's original proof had a gap
+at `p = 2` that was later repaired (see Neukirch–Schmidt–Wingberg, Ch. IX). -/
+theorem two_group {G : Type} [Group G] [Finite G] (hG : IsPGroup 2 G) : IsRealizable ℚ G := by
+  sorry
+
+/-- **T2d. The quaternion group `Q₈`.** Status: known (classical), open in Lean. The smallest group
+not yet covered by the library; a good first `2`-group for T2c. -/
+theorem quaternion : IsRealizable ℚ (QuaternionGroup 2) := by
+  sorry
+
+/-- **T2e. All finite dihedral groups.** Status: known (classical), open in Lean. The library has
+`DihedralGroup 4` and `DihedralGroup 6`, and the generalized dihedral groups `A ⋊ C₂` (inversion
+action) for finite abelian `A` of exponent dividing 4 or 6
+(`isRealizable_generalizedDihedral_of_pow_four`, `isRealizable_generalizedDihedral_of_pow_six`).
+(`n ≠ 0` is needed: `DihedralGroup 0` is the infinite dihedral group.) -/
+theorem dihedral (n : ℕ) [NeZero n] : IsRealizable ℚ (DihedralGroup n) := by
   sorry
 
 /-- **T3. `PSL₂(𝔽_p)` for every prime `p ≥ 5`.** Stated through `SL₂(𝔽_p)` modulo its center.
