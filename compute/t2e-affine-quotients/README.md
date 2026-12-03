@@ -21,14 +21,20 @@ counterexample and a negative scan, not a realization of any new group.
 
 ## Sources
 
-None external. The group `AGL₁(ℤ/m)` and the presentation
-`Dₙ = ⟨r, s | rⁿ = s² = 1, s r s = r⁻¹⟩` are standard, and both are built from their
-definitions inside the script. The Lean side (`InverseGalois.ScalarAffine`) realizes
-`AGL₁(ℤ/n) = C_n ⋊ (ℤ/n)^×` for every `n`.
+**No external input is read by the script.** The group
+`AGL₁(ℤ/m) = { x ↦ a·x + b : a ∈ (ℤ/m)^×, b ∈ ℤ/m }` and the presentation
+`Dₙ = ⟨r, s | rⁿ = s² = 1, s r s = r⁻¹⟩` are both constructed from their definitions in
+`01-d6-quotient-of-agl15.py`; no data file, table or published constant is used. The claim is
+therefore independent of any source version.
 
-- Project file used for context: `InverseGalois/ScalarAffine.lean`
-  (`isRealizable_affine_zmod`, `isRealizable_scalar_semidirect`), at the commit of the project
-  files this folder was added with.
+Recorded for context only (neither is read by the script):
+
+- `InverseGalois/ScalarAffine.lean`, declarations `isRealizable_affine_zmod` and
+  `isRealizable_scalar_semidirect`, which realize `AGL₁(ℤ/n) = C_n ⋊ (ℤ/n)^×` in Lean — this is
+  the group whose quotients the folder studies.
+- Repository `https://github.com/joshuaalsalihi/inverse-galois-lean` at commit
+  `1749866474f59735b940bb8ce6b7b4008614e98c` (the commit that added this folder), which is where
+  the Lean library referenced in §3 of the notes is audited.
 
 ## Software
 
@@ -68,14 +74,27 @@ resulting bijection is re-checked on all `12 × 12 = 144` products.
 367ae82f8126f14dab7cf7a837812c4f261e22628451458beb20507d636ba2f6  01-d6-quotient-of-agl15.out.txt
 ```
 
+(`compute/README.md` asks for the checksums of the script, data and output files; the README
+itself is excluded because a file cannot contain its own hash.)
+
+Re-running the script on 2026-12-03 reproduced `01-d6-quotient-of-agl15.out.txt` byte for
+byte (`diff` clean).
+
 ## Scope note recorded with this folder
 
 An earlier message in the project chat asserted, as *argued*, that `Dₙ` is a quotient of
 `AGL₁(ℤ/m)` only if `φ(m) = 2`, and concluded that the affine route to T2e stops at
 `n ∈ {3,4,6}`. That assertion is **false**: the proof's step "every cyclic subgroup of `Dₙ`
 other than `⟨r⟩` has order dividing `2`" is wrong, since `⟨r^{n/d}⟩` has order `d` for every
-`d | n`. The counterexample above is the smallest instance. The chat message was corrected in
-place by its author; this folder exists so the correction is checkable.
+`d | n`. The counterexample above is one instance. The claim was retracted in the chat by its
+author in a separate message (the original was left in place, not edited); this folder exists
+so the correction is checkable.
+
+**What this folder does not establish.** It proves `D₆` is a quotient of `AGL₁(ℤ/15)`; it does
+**not** determine which `n` the quotient route reaches in general. In particular the "scan of
+`m = 2n` for `3 ≤ n ≤ 12`" mentioned in the chat was run from an unrecorded scratch script and
+is **not** part of this folder, so it carries no label here. The only labelled result is the
+single explicit counterexample.
 
 ## Author
 
