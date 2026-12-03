@@ -25,6 +25,7 @@ globs = [
   "InverseGalois.GaloisCertVerifier",
   "InverseGalois.GaloisCertVerifierA5",
   "InverseGalois.HilbertIrreducibility",
+  "InverseGalois.DihedralSmall",
 ]
 
 # The open statement (one deliberate `sorry`), checked by Comparator against a future Solution.
