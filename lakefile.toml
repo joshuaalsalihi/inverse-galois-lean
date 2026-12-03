@@ -1,0 +1,36 @@
+name = "inverse-galois"
+version = "0.1.0"
+defaultTargets = ["InverseGalois", "Challenge", "Targets"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+# The verified library: every module here builds with axioms ⊆ [propext, Classical.choice,
+# Quot.sound] and no `sorry`.
+[[lean_lib]]
+name = "InverseGalois"
+globs = [
+  "InverseGalois",
+  "InverseGalois.QuotientClosure",
+  "InverseGalois.FiniteAbelian",
+  "InverseGalois.CubicS3",
+  "InverseGalois.SeparableReduction",
+  "InverseGalois.FrobeniusBridge",
+  "InverseGalois.SymmetricGroups",
+  "InverseGalois.DirectProducts",
+  "InverseGalois.ScalarAffine",
+  "InverseGalois.IteratedQuadratics",
+  "InverseGalois.GaloisCertVerifier",
+  "InverseGalois.GaloisCertVerifierA5",
+  "InverseGalois.HilbertIrreducibility",
+]
+
+# The open statement (one deliberate `sorry`), checked by Comparator against a future Solution.
+[[lean_lib]]
+name = "Challenge"
+
+# Frontier targets: exact statements, each a deliberate `sorry`.
+[[lean_lib]]
+name = "Targets"

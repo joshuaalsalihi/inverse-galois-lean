@@ -1,0 +1,71 @@
+# Schema: https://github.com/mathlib-initiative/formalization.yaml
+version: "v0.3"
+
+project:
+  name: "The inverse Galois problem over Q, in Lean 4"
+  authors:
+    - "joshuaalsalihi (Principia project owner), with AI agents"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Formal Conjectures: InverseGalois.lean"
+    authors:
+      - "The Formal Conjectures Authors (Google DeepMind)"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/InverseGalois.lean"
+    type: "formal statement"
+    license: "Apache-2.0"
+    note: >-
+      Source of the Lean statement. `Challenge.lean` reproduces the project's `InverseGalois.lean`
+      definitions (`GaloisRealization`, `IsRealizable`, `Problem`) verbatim, which adapt this file:
+      Mathlib is imported directly and the conjecture is packaged as the proposition `Problem`.
+  - title: "Park City notes on the inverse Galois problem"
+    authors:
+      - "Olivier Wittenberg"
+    id: "arXiv:2302.13719"
+    type: "lecture notes"
+    note: "Mathematical statement of record."
+
+status:
+  scope: >-
+    OPEN PROBLEM. The single challenge target `InverseGalois.inverse_galois_problem : Problem` is
+    not proved, so there is no `Solution.lean` and no Comparator run yet. The one `sorry` in
+    `Challenge.lean` is the intentional statement-only fixture and is not counted in sorry_count,
+    which refers to the (not yet existing) solution. Partial results (all finite abelian
+    groups, all S_n, A_5, some dihedral and affine groups, closure under quotients and abelian
+    products, Hilbert irreducibility and the Q(T) -> Q specialization bridge) are kernel-checked in
+    `InverseGalois/*.lean` (axioms [propext, Classical.choice, Quot.sound], checked by
+    `scripts/Audit.lean`; build instructions in README.md); they are classical theorems and are not
+    challenge targets here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: []
+      framework: "multi-agent research harness"
+      prompting_notes: >-
+        The statement layer (`InverseGalois.lean`, `Challenge.lean`) was fixed before and
+        independently of any proof search.
+  notes: >-
+    The `models` list is left empty deliberately rather than guessed.
+
+fidelity:
+  divergences: >-
+    In `GaloisRealization`, the extension field `L` lives in the universe of the base field `K`
+    (inherited from Formal Conjectures). For `K = ℚ` this is `Type`, which loses no generality for
+    finite Galois extensions.
+
+alignment:
+  - {source: "Inverse Galois problem over Q (Wittenberg, arXiv:2302.13719)", lean: "InverseGalois.inverse_galois_problem", status: "open"}
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. Statement from Google DeepMind's Formal Conjectures (Apache 2.0).
+  Statement fidelity is to be checked with Comparator (https://github.com/leanprover/comparator),
+  and this file follows the formalization.yaml reporting standard
+  (https://github.com/mathlib-initiative/formalization.yaml).

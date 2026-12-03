@@ -1,0 +1,16 @@
+name: Build and axiom audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (downloads the compiled Mathlib cache)
+        uses: leanprover/lean-action@v1
+      - name: Axiom audit of the verified library
+        run: lake env lean scripts/Audit.lean
