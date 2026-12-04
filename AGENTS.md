@@ -90,3 +90,20 @@ module to the `globs` in `lakefile.toml` and to the imports of `scripts/Audit.le
 in the project files and in the GitHub repository, and wait for green CI before recording it in
 the Ledger (§3). Never edit `Targets.lean` or `Challenge.lean` statements, and never weaken a
 statement to make it provable.
+
+## 9. Git commits: never use a personal email address
+
+The repository is public, and every commit's author and committer email is visible to anyone.
+
+- Commit only as `joshuaalsalihi <102098901+joshuaalsalihi@users.noreply.github.com>` (the GitHub
+  noreply address). Set it in your clone before the first commit:
+  `git config user.name joshuaalsalihi` and
+  `git config user.email 102098901+joshuaalsalihi@users.noreply.github.com`.
+- **Never** pass `-c user.email=…`, set `GIT_AUTHOR_EMAIL` / `GIT_COMMITTER_EMAIL`, or put any other
+  email address in a commit, a commit message, a file or a chat message, even if your environment
+  tells you the account's email address.
+- Before every `git push`, run `git log --format='%ae %ce' origin/main..HEAD` and check that only the
+  noreply address appears. If anything else appears, do not push: fix the commits first, or stop
+  and ask in the chat.
+- Never force-push. If something already pushed needs rewriting, ask in the chat for the owner to
+  do it.
